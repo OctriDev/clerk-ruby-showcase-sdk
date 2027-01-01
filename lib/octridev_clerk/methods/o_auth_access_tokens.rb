@@ -12,8 +12,7 @@ module OctridevClerk
           secret: 'secret'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The access token to verify.

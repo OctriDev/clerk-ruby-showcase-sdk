@@ -136,11 +136,12 @@ module OctridevClerk
             created_at_after: created_at_after
           ).merge(
             query_of_get_users_count_from_last_sign_in_at_before(
-            last_sign_in_at_before: last_sign_in_at_before,
-            last_sign_in_at_after: last_sign_in_at_after,
-            provider: provider,
-            provider_user_id: provider_user_id
-          )),
+              last_sign_in_at_before: last_sign_in_at_before,
+              last_sign_in_at_after: last_sign_in_at_after,
+              provider: provider,
+              provider_user_id: provider_user_id
+            )
+          ),
           return_type: ::OctridevClerk::TotalCount,
           decoder: :json,
           operation_id: 'get_users_count',

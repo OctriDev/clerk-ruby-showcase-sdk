@@ -17,8 +17,7 @@ module OctridevClerk
           reply_to_email_name: 'reply_to_email_name'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[subject markup delivered_by_clerk].freeze
 
         # @return [String] The user-friendly name of the template
@@ -68,8 +67,7 @@ module OctridevClerk
           reply_to_email_name: 'reply_to_email_name'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[subject].freeze
 
         # @return [String] The email subject. Applicable only to email templates.
@@ -109,8 +107,7 @@ module OctridevClerk
           delivered_by_clerk: 'delivered_by_clerk'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [Boolean] Whether Clerk should deliver emails or SMS messages based

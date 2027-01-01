@@ -13,8 +13,7 @@ module OctridevClerk
           description: 'description'
         }.freeze
         REQUIRED_FIELDS = %i[name key].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The name of the permission.
@@ -53,8 +52,7 @@ module OctridevClerk
           description: 'description'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The name of the permission.

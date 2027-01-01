@@ -55,7 +55,7 @@ module OctridevClerk
   module AdjustCreditBalanceRequestAction
     INCREASE = 'increase'
     DECREASE = 'decrease'
-    VALUES = ['increase', 'decrease'].freeze
+    VALUES = %w[increase decrease].freeze
     def self.from_value(value)
       value
     end
@@ -70,8 +70,7 @@ module OctridevClerk
       external_id: 'external_id'
     }.freeze
     REQUIRED_FIELDS = %i[object deleted].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :object, :id, :slug, :deleted, :external_id
@@ -157,8 +156,7 @@ module OctridevClerk
       id: 'id'
     }.freeze
     REQUIRED_FIELDS = %i[type id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :type, :id
@@ -244,7 +242,7 @@ module OctridevClerk
     ACCEPTED = 'accepted'
     REVOKED = 'revoked'
     EXPIRED = 'expired'
-    VALUES = ['pending', 'accepted', 'revoked', 'expired'].freeze
+    VALUES = %w[pending accepted revoked expired].freeze
     def self.from_value(value)
       value
     end
@@ -304,6 +302,7 @@ module OctridevClerk
   module ReassignmentMappings
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.transform_values { |item| item }
     end
   end

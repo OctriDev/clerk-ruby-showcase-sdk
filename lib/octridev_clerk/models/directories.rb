@@ -7,6 +7,7 @@ module OctridevClerk
   module Directories
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevClerk::Directory.from_hash(item) }
     end
   end
@@ -21,8 +22,7 @@ module OctridevClerk
       multi_valued: 'multi_valued'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Display name for the custom attribute
@@ -302,6 +302,7 @@ module OctridevClerk
 
   class DirectoryGroupRoleMappingList
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -345,12 +346,14 @@ module OctridevClerk
   module DirectoryGroupRoleMappings
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevClerk::DirectoryGroupRoleMapping.from_hash(item) }
     end
   end
 
   class DirectoryList
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'

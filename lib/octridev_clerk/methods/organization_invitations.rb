@@ -18,8 +18,7 @@ module OctridevClerk
           notify: 'notify'
         }.freeze
         REQUIRED_FIELDS = %i[email_address role].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[
           inviter_user_id public_metadata private_metadata redirect_url expires_in_days notify
         ].freeze
@@ -77,8 +76,7 @@ module OctridevClerk
           requesting_user_id: 'requesting_user_id'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[requesting_user_id].freeze
 
         # @return [String] The ID of the user that revokes the invitation. Must be an

@@ -59,7 +59,7 @@ module OctridevClerk
     EMAIL_ADDRESS = 'email_address'
     PHONE_NUMBER = 'phone_number'
     WEB3_WALLET = 'web3_wallet'
-    VALUES = ['email_address', 'phone_number', 'web3_wallet'].freeze
+    VALUES = %w[email_address phone_number web3_wallet].freeze
     def self.from_value(value)
       value
     end
@@ -128,7 +128,7 @@ module OctridevClerk
     EMAIL_ADDRESS = 'email_address'
     PHONE_NUMBER = 'phone_number'
     WEB3_WALLET = 'web3_wallet'
-    VALUES = ['email_address', 'phone_number', 'web3_wallet'].freeze
+    VALUES = %w[email_address phone_number web3_wallet].freeze
     def self.from_value(value)
       value
     end
@@ -144,6 +144,7 @@ module OctridevClerk
 
   class BlocklistIdentifiers
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'

@@ -9,8 +9,7 @@ module OctridevClerk
       svix_url: 'svix_url'
     }.freeze
     REQUIRED_FIELDS = %i[svix_url].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :svix_url

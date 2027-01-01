@@ -77,7 +77,14 @@ module OctridevClerk
         }.freeze
         NULLABLE_FIELDS = %i[claims revocation_reason expiration last_used_at].freeze
 
-        attr_reader :object, :id, :subject, :claims, :scopes, :token, :revoked, :revocation_reason,
+        attr_reader :object,
+                    :id,
+                    :subject,
+                    :claims,
+                    :scopes,
+                    :token,
+                    :revoked,
+                    :revocation_reason,
                     :expired
         # @return [Float] The timestamp for when the token will expire, in
         #   milliseconds
@@ -170,6 +177,7 @@ module OctridevClerk
 
       class GetM2MTokensResponse
         include ::Enumerable
+
         FIELDS = {
           m2m_tokens: 'm2m_tokens',
           total_count: 'total_count'
@@ -212,8 +220,7 @@ module OctridevClerk
           revocation_reason: 'revocation_reason'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[revocation_reason].freeze
 
         attr_reader :revocation_reason
@@ -300,8 +307,7 @@ module OctridevClerk
           token: 'token'
         }.freeze
         REQUIRED_FIELDS = %i[token].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :token
@@ -417,7 +423,7 @@ module OctridevClerk
       module CreateM2MTokenTokenFormat
         OPAQUE = 'opaque'
         JWT = 'jwt'
-        VALUES = ['opaque', 'jwt'].freeze
+        VALUES = %w[opaque jwt].freeze
         def self.from_value(value)
           value
         end

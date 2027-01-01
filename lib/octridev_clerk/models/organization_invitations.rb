@@ -9,7 +9,7 @@ module OctridevClerk
     ACCEPTED = 'accepted'
     REVOKED = 'revoked'
     EXPIRED = 'expired'
-    VALUES = ['pending', 'accepted', 'revoked', 'expired'].freeze
+    VALUES = %w[pending accepted revoked expired].freeze
     def self.from_value(value)
       value
     end
@@ -20,7 +20,7 @@ module OctridevClerk
     ACCEPTED = 'accepted'
     REVOKED = 'revoked'
     EXPIRED = 'expired'
-    VALUES = ['pending', 'accepted', 'revoked', 'expired'].freeze
+    VALUES = %w[pending accepted revoked expired].freeze
     def self.from_value(value)
       value
     end
@@ -59,8 +59,16 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[inviter_id public_inviter_data url expires_at].freeze
 
-    attr_reader :id, :email_address, :role, :role_name, :organization_id, :inviter_id, :status,
-                :public_metadata, :private_metadata, :url
+    attr_reader :id,
+                :email_address,
+                :role,
+                :role_name,
+                :organization_id,
+                :inviter_id,
+                :status,
+                :public_metadata,
+                :private_metadata,
+                :url
     # @return [OrganizationInvitationObject] String representing the object's
     #   type. Objects of the same type share the same value.
     attr_reader :object
@@ -102,6 +110,7 @@ module OctridevClerk
 
   class OrganizationInvitations
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'

@@ -12,8 +12,7 @@ module OctridevClerk
       meta: 'meta'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code, :meta

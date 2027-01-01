@@ -6,6 +6,7 @@
 module OctridevClerk
   class Permissions
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'

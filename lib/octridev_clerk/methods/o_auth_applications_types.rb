@@ -21,8 +21,7 @@ module OctridevClerk
           public: 'public'
         }.freeze
         REQUIRED_FIELDS = %i[name].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[
           redirect_uris callback_url scopes consent_screen_enabled pkce_required audience_uri
           device_authorization_grant_enabled public
@@ -102,8 +101,7 @@ module OctridevClerk
           public: 'public'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[
           name redirect_uris callback_url scopes consent_screen_enabled pkce_required audience_uri
           device_authorization_grant_enabled public
@@ -178,8 +176,7 @@ module OctridevClerk
           file: 'file'
         }.freeze
         REQUIRED_FIELDS = %i[file].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :file
@@ -210,8 +207,7 @@ module OctridevClerk
           token: 'token'
         }.freeze
         REQUIRED_FIELDS = %i[token].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The opaque OAuth access token or refresh token to revoke.

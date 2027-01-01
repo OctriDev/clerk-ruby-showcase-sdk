@@ -11,8 +11,7 @@ module OctridevClerk
           token: 'token'
         }.freeze
         REQUIRED_FIELDS = %i[token].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] A JWT that represents the active client.

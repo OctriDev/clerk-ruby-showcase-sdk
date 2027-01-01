@@ -14,8 +14,7 @@ module OctridevClerk
           precedence: 'precedence'
         }.freeze
         REQUIRED_FIELDS = %i[scim_group_id role_id].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The SCIM group ID from the identity provider.
@@ -102,8 +101,7 @@ module OctridevClerk
           group_role_mapping_enabled: 'group_role_mapping_enabled'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] A human-friendly name for the directory.
@@ -144,8 +142,7 @@ module OctridevClerk
           precedence: 'precedence'
         }.freeze
         REQUIRED_FIELDS = %i[scim_group_id role_id].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The SCIM group ID from the identity provider.
@@ -182,8 +179,7 @@ module OctridevClerk
           role_id: 'role_id'
         }.freeze
         REQUIRED_FIELDS = %i[scim_group_id role_id].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The SCIM group ID from the identity provider.

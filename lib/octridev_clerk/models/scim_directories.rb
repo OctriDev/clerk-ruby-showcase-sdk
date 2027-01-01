@@ -7,6 +7,7 @@ module OctridevClerk
   module SCIMDirectories
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevClerk::SCIMDirectory.from_hash(item) }
     end
   end
@@ -21,8 +22,7 @@ module OctridevClerk
       multi_valued: 'multi_valued'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Display name for the custom attribute
@@ -153,6 +153,7 @@ module OctridevClerk
 
   class SCIMDirectoryList
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -344,6 +345,7 @@ module OctridevClerk
 
   class SCIMGroupRoleMappingList
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -386,6 +388,7 @@ module OctridevClerk
   module SCIMGroupRoleMappings
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevClerk::SCIMGroupRoleMapping.from_hash(item) }
     end
   end

@@ -40,6 +40,7 @@ module OctridevClerk
 
   class VerificationWeb3
     include Web3WalletVerification
+
     FIELDS = {
       object: 'object',
       status: 'status',
@@ -64,7 +65,13 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[nonce message attempts expire_at verified_at_client].freeze
 
-    attr_reader :object, :status, :strategy, :nonce, :message, :attempts, :expire_at,
+    attr_reader :object,
+                :status,
+                :strategy,
+                :nonce,
+                :message,
+                :attempts,
+                :expire_at,
                 :verified_at_client
 
     def initialize(**attributes)
@@ -100,7 +107,7 @@ module OctridevClerk
     VERIFIED = 'verified'
     FAILED = 'failed'
     EXPIRED = 'expired'
-    VALUES = ['unverified', 'verified', 'failed', 'expired'].freeze
+    VALUES = %w[unverified verified failed expired].freeze
     def self.from_value(value)
       value
     end
@@ -112,9 +119,9 @@ module OctridevClerk
     WEB3_COINBASE_WALLET_SIGNATURE = 'web3_coinbase_wallet_signature'
     WEB3_OKX_WALLET_SIGNATURE = 'web3_okx_wallet_signature'
     WEB3_SOLANA_SIGNATURE = 'web3_solana_signature'
-    VALUES = [
-      'web3_metamask_signature', 'web3_base_signature', 'web3_coinbase_wallet_signature',
-      'web3_okx_wallet_signature', 'web3_solana_signature'
+    VALUES = %w[
+      web3_metamask_signature web3_base_signature web3_coinbase_wallet_signature
+      web3_okx_wallet_signature web3_solana_signature
     ].freeze
     def self.from_value(value)
       value
@@ -179,6 +186,7 @@ module OctridevClerk
   module Web3WalletVerification
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'verification_web3' => VerificationWeb3, 'verification_admin' => VerificationAdmin }
       type = mapping[hash['object']]
       return type.from_hash(hash) if type

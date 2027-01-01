@@ -15,8 +15,7 @@ module OctridevClerk
           last_name: 'last_name'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[user_id email_address first_name last_name].freeze
 
         attr_reader :user_id, :email_address, :first_name, :last_name
@@ -168,8 +167,7 @@ module OctridevClerk
           requires_pkce: 'requires_pkce'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[
           client_id client_secret discovery_url auth_url token_url user_info_url requires_pkce
         ].freeze
@@ -219,8 +217,7 @@ module OctridevClerk
           multi_valued: 'multi_valued'
         }.freeze
         REQUIRED_FIELDS = %i[name key].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] Display name for the custom attribute
@@ -351,8 +348,7 @@ module OctridevClerk
           last_name: 'last_name'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[user_id email_address first_name last_name].freeze
 
         attr_reader :user_id, :email_address, :first_name, :last_name
@@ -506,8 +502,7 @@ module OctridevClerk
           requires_pkce: 'requires_pkce'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[
           client_id client_secret discovery_url auth_url token_url user_info_url requires_pkce
         ].freeze

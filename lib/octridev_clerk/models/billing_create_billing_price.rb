@@ -60,7 +60,7 @@ module OctridevClerk
     MONTH = 'month'
     ANNUAL = 'annual'
     BOTH = 'both'
-    VALUES = ['month', 'annual', 'both'].freeze
+    VALUES = %w[month annual both].freeze
     def self.from_value(value)
       value
     end
@@ -158,7 +158,7 @@ module OctridevClerk
   module GetCommercePlanListPayerType
     USER = 'user'
     ORG = 'org'
-    VALUES = ['user', 'org'].freeze
+    VALUES = %w[user org].freeze
     def self.from_value(value)
       value
     end
@@ -167,7 +167,7 @@ module OctridevClerk
   module GetCommerceSubscriptionItemListPayerType
     USER = 'user'
     ORG = 'org'
-    VALUES = ['user', 'org'].freeze
+    VALUES = %w[user org].freeze
     def self.from_value(value)
       value
     end
@@ -179,7 +179,7 @@ module OctridevClerk
     PAST_DUE = 'past_due'
     UPCOMING = 'upcoming'
     FREE_TRIAL = 'free_trial'
-    VALUES = ['active', 'ended', 'past_due', 'upcoming', 'free_trial'].freeze
+    VALUES = %w[active ended past_due upcoming free_trial].freeze
     def self.from_value(value)
       value
     end
@@ -187,6 +187,7 @@ module OctridevClerk
 
   class PaginatedBillingPaymentAttemptResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -229,6 +230,7 @@ module OctridevClerk
 
   class PaginatedBillingPriceResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -271,6 +273,7 @@ module OctridevClerk
 
   class PaginatedBillingStatementResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -313,6 +316,7 @@ module OctridevClerk
 
   class PaginatedCommercePlanResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -355,6 +359,7 @@ module OctridevClerk
 
   class PaginatedCommerceSubscriptionItemResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -401,8 +406,7 @@ module OctridevClerk
       to_price_id: 'to_price_id'
     }.freeze
     REQUIRED_FIELDS = %i[from_price_id to_price_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The current price ID of the subscription item.

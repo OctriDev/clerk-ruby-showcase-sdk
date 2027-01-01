@@ -98,7 +98,7 @@ module OctridevClerk
   module RoleSetType
     INITIAL = 'initial'
     CUSTOM = 'custom'
-    VALUES = ['initial', 'custom'].freeze
+    VALUES = %w[initial custom].freeze
     def self.from_value(value)
       value
     end
@@ -259,6 +259,7 @@ module OctridevClerk
 
   class RoleSets
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'

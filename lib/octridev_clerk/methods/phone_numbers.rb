@@ -15,8 +15,7 @@ module OctridevClerk
           reserved_for_second_factor: 'reserved_for_second_factor'
         }.freeze
         REQUIRED_FIELDS = %i[user_id phone_number].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[verified primary reserved_for_second_factor].freeze
 
         # @return [String] The ID representing the user
@@ -61,8 +60,7 @@ module OctridevClerk
           reserved_for_second_factor: 'reserved_for_second_factor'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[verified primary reserved_for_second_factor].freeze
 
         # @return [Boolean] The phone number will be marked as verified.
@@ -101,8 +99,7 @@ module OctridevClerk
           code: 'code'
         }.freeze
         REQUIRED_FIELDS = %i[verification_id code].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The ID of the verification to check, such as one returned
@@ -176,7 +173,7 @@ module OctridevClerk
         VERIFIED = 'verified'
         RESERVED = 'reserved'
         UNVERIFIED = 'unverified'
-        VALUES = ['verified', 'reserved', 'unverified'].freeze
+        VALUES = %w[verified reserved unverified].freeze
         def self.from_value(value)
           value
         end

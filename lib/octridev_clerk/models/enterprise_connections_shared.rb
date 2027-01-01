@@ -14,8 +14,7 @@ module OctridevClerk
       multi_valued: 'multi_valued'
     }.freeze
     REQUIRED_FIELDS = %i[name key].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Display name for the custom attribute
@@ -61,8 +60,7 @@ module OctridevClerk
       expires_at: 'expires_at'
     }.freeze
     REQUIRED_FIELDS = %i[certificate issued_at expires_at].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[issued_at expires_at].freeze
 
     # @return [String] The X.509 certificate, base64 DER without PEM armor
@@ -242,8 +240,7 @@ module OctridevClerk
       updated_at: 'updated_at'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[
       client_id discovery_url auth_url token_url user_info_url logo_public_url
     ].freeze
@@ -400,7 +397,7 @@ module OctridevClerk
     EMAIL_ADDRESS = 'email_address'
     CUSTOM_ATTRIBUTE = 'custom_attribute'
     OFF = 'off'
-    VALUES = ['email_address', 'custom_attribute', 'off'].freeze
+    VALUES = %w[email_address custom_attribute off].freeze
     def self.from_value(value)
       value
     end
@@ -408,6 +405,7 @@ module OctridevClerk
 
   class EnterpriseConnections
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -456,8 +454,7 @@ module OctridevClerk
       user_id: 'user_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :email_address, :first_name, :last_name, :user_id
@@ -488,8 +485,7 @@ module OctridevClerk
       message: 'message'
     }.freeze
     REQUIRED_FIELDS = %i[level message].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :level, :code, :short_message, :message
@@ -520,8 +516,7 @@ module OctridevClerk
       relay_state: 'relay_state'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :saml_request, :saml_response, :relay_state
@@ -552,8 +547,7 @@ module OctridevClerk
       user_info: 'user_info'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :id_token, :access_token, :user_info
@@ -654,7 +648,7 @@ module OctridevClerk
   module EnterpriseConnectionTestRunConnectionType
     SAML = 'saml'
     OAUTH = 'oauth'
-    VALUES = ['saml', 'oauth'].freeze
+    VALUES = %w[saml oauth].freeze
     def self.from_value(value)
       value
     end
@@ -664,7 +658,7 @@ module OctridevClerk
     PENDING = 'pending'
     SUCCESS = 'success'
     FAILED = 'failed'
-    VALUES = ['pending', 'success', 'failed'].freeze
+    VALUES = %w[pending success failed].freeze
     def self.from_value(value)
       value
     end

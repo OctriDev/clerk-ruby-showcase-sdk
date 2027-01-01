@@ -6,6 +6,7 @@
 module OctridevClerk
   class Cookies
     include SessionRefresh
+
     FIELDS = {
       object: 'object',
       cookies: 'cookies'
@@ -60,7 +61,7 @@ module OctridevClerk
     REMOVED = 'removed'
     REPLACED = 'replaced'
     REVOKED = 'revoked'
-    VALUES = ['abandoned', 'active', 'ended', 'expired', 'removed', 'replaced', 'revoked'].freeze
+    VALUES = %w[abandoned active ended expired removed replaced revoked].freeze
     def self.from_value(value)
       value
     end
@@ -137,7 +138,7 @@ module OctridevClerk
     FIRST_FACTOR = 'first_factor'
     SECOND_FACTOR = 'second_factor'
     MULTI_FACTOR = 'multi_factor'
-    VALUES = ['first_factor', 'second_factor', 'multi_factor'].freeze
+    VALUES = %w[first_factor second_factor multi_factor].freeze
     def self.from_value(value)
       value
     end
@@ -155,7 +156,7 @@ module OctridevClerk
     NEEDS_FIRST_FACTOR = 'needs_first_factor'
     NEEDS_SECOND_FACTOR = 'needs_second_factor'
     COMPLETE = 'complete'
-    VALUES = ['needs_first_factor', 'needs_second_factor', 'complete'].freeze
+    VALUES = %w[needs_first_factor needs_second_factor complete].freeze
     def self.from_value(value)
       value
     end
@@ -164,6 +165,7 @@ module OctridevClerk
   module SessionRefresh
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'token' => Token, 'cookies' => Cookies }
       type = mapping[hash['object']]
       return type.from_hash(hash) if type
@@ -180,6 +182,7 @@ module OctridevClerk
 
   class Token
     include SessionRefresh
+
     FIELDS = {
       object: 'object',
       jwt: 'jwt'

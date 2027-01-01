@@ -13,8 +13,7 @@ module OctridevClerk
           default_token_ttl: 'default_token_ttl'
         }.freeze
         REQUIRED_FIELDS = %i[name].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The name of the machine
@@ -50,8 +49,7 @@ module OctridevClerk
           default_token_ttl: 'default_token_ttl'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The name of the machine
@@ -83,8 +81,7 @@ module OctridevClerk
           previous_token_ttl: 'previous_token_ttl'
         }.freeze
         REQUIRED_FIELDS = %i[previous_token_ttl].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [Integer] The time in seconds that the previous secret key will
@@ -116,8 +113,7 @@ module OctridevClerk
           to_machine_id: 'to_machine_id'
         }.freeze
         REQUIRED_FIELDS = %i[to_machine_id].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The ID of the machine that will be scoped to the current
@@ -219,7 +215,7 @@ module OctridevClerk
         end
 
         Validation.if_given(default_token_ttl) do
-          Validation.validate_range('default_token_ttl', default_token_ttl, min: 1, max: 315360000)
+          Validation.validate_range('default_token_ttl', default_token_ttl, min: 1, max: 315_360_000)
         end
 
         SdkClient.request(
@@ -292,7 +288,7 @@ module OctridevClerk
         Validation.if_given(name) { Validation.validate_length('name', name, min: 1, max: 255) }
 
         Validation.if_given(default_token_ttl) do
-          Validation.validate_range('default_token_ttl', default_token_ttl, min: 1, max: 315360000)
+          Validation.validate_range('default_token_ttl', default_token_ttl, min: 1, max: 315_360_000)
         end
 
         SdkClient.request(
@@ -403,7 +399,7 @@ module OctridevClerk
         previous_token_ttl:,
         request_options: nil
       )
-        Validation.validate_range('previous_token_ttl', previous_token_ttl, min: 0, max: 28800)
+        Validation.validate_range('previous_token_ttl', previous_token_ttl, min: 0, max: 28_800)
 
         SdkClient.request(
           'POST',

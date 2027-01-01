@@ -9,7 +9,7 @@ module OctridevClerk
     INVITED = 'invited'
     COMPLETED = 'completed'
     REJECTED = 'rejected'
-    VALUES = ['pending', 'invited', 'completed', 'rejected'].freeze
+    VALUES = %w[pending invited completed rejected].freeze
     def self.from_value(value)
       value
     end
@@ -17,6 +17,7 @@ module OctridevClerk
 
   class WaitlistEntries
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -121,7 +122,7 @@ module OctridevClerk
     INVITED = 'invited'
     REJECTED = 'rejected'
     COMPLETED = 'completed'
-    VALUES = ['pending', 'invited', 'rejected', 'completed'].freeze
+    VALUES = %w[pending invited rejected completed].freeze
     def self.from_value(value)
       value
     end

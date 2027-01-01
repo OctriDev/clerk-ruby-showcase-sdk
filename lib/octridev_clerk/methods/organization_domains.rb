@@ -13,8 +13,7 @@ module OctridevClerk
           verified: 'verified'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[verified].freeze
 
         # @return [String] The name of the new domain
@@ -51,8 +50,7 @@ module OctridevClerk
           verified: 'verified'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[enrollment_mode verified].freeze
 
         # @return [String] The enrollment_mode for the new domain. This can be

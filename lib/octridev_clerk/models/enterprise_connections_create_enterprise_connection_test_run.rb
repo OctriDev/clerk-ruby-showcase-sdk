@@ -9,8 +9,7 @@ module OctridevClerk
       url: 'url'
     }.freeze
     REQUIRED_FIELDS = %i[url].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] A short-lived URL that can be used to initiate the test run
@@ -37,6 +36,7 @@ module OctridevClerk
 
   class EnterpriseConnectionTestRuns
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -80,7 +80,7 @@ module OctridevClerk
     PENDING = 'pending'
     SUCCESS = 'success'
     FAILED = 'failed'
-    VALUES = ['pending', 'success', 'failed'].freeze
+    VALUES = %w[pending success failed].freeze
     def self.from_value(value)
       value
     end

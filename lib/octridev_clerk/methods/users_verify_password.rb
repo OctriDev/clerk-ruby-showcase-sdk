@@ -11,8 +11,7 @@ module OctridevClerk
           password: 'password'
         }.freeze
         REQUIRED_FIELDS = %i[password].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The user password to verify
@@ -41,8 +40,7 @@ module OctridevClerk
           verified: 'verified'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :verified
@@ -70,8 +68,7 @@ module OctridevClerk
           code: 'code'
         }.freeze
         REQUIRED_FIELDS = %i[code].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The TOTP or backup code to verify
@@ -133,8 +130,7 @@ module OctridevClerk
           user_id: 'user_id'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :user_id
@@ -162,8 +158,7 @@ module OctridevClerk
           user_id: 'user_id'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :user_id
@@ -191,8 +186,7 @@ module OctridevClerk
           user_id: 'user_id'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :user_id
@@ -220,8 +214,7 @@ module OctridevClerk
           revoke_all_sessions: 'revoke_all_sessions'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[revoke_all_sessions].freeze
 
         attr_reader :revoke_all_sessions
@@ -248,7 +241,7 @@ module OctridevClerk
       module CreateUserPhoneNumberIdentificationStatusItem
         VERIFIED = 'verified'
         RESERVED = 'reserved'
-        VALUES = ['verified', 'reserved'].freeze
+        VALUES = %w[verified reserved].freeze
         def self.from_value(value)
           value
         end
@@ -257,7 +250,7 @@ module OctridevClerk
       module VerifyTOTPResponseCodeType
         TOTP = 'totp'
         BACKUP_CODE = 'backup_code'
-        VALUES = ['totp', 'backup_code'].freeze
+        VALUES = %w[totp backup_code].freeze
         def self.from_value(value)
           value
         end
@@ -266,7 +259,7 @@ module OctridevClerk
       module CreateUserEmailAddressIdentificationStatusItem
         VERIFIED = 'verified'
         RESERVED = 'reserved'
-        VALUES = ['verified', 'reserved'].freeze
+        VALUES = %w[verified reserved].freeze
         def self.from_value(value)
           value
         end

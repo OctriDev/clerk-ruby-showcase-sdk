@@ -14,8 +14,7 @@ module OctridevClerk
           sub: 'sub'
         }.freeze
         REQUIRED_FIELDS = %i[sub].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The ID of the actor.

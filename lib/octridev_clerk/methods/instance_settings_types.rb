@@ -102,15 +102,17 @@ module OctridevClerk
           block_disposable_email_domains: 'block_disposable_email_domains'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[
           allowlist blocklist allowlist_blocklist_disabled_on_sign_in block_email_subaddresses
           block_disposable_email_domains
         ].freeze
 
-        attr_reader :allowlist, :blocklist, :allowlist_blocklist_disabled_on_sign_in,
-                    :block_email_subaddresses, :block_disposable_email_domains
+        attr_reader :allowlist,
+                    :blocklist,
+                    :allowlist_blocklist_disabled_on_sign_in,
+                    :block_email_subaddresses,
+                    :block_disposable_email_domains
 
         # @param clear [Array<Symbol>] The fields to send as null. Any other nil is left out.
         def initialize(clear: [], **attributes)
@@ -136,8 +138,7 @@ module OctridevClerk
           rules_enabled: 'rules_enabled'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[rules_enabled].freeze
 
         # @return [Boolean] Set true to enforce Protect rules on this instance. Set
@@ -170,8 +171,7 @@ module OctridevClerk
           blocked_country_codes: 'blocked_country_codes'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[blocked_country_codes].freeze
 
         # @return [Array_of_String] ISO 3166-1 alpha-2 country codes to block for SMS
@@ -212,8 +212,7 @@ module OctridevClerk
           client_id_metadata_documents_block_implicitly_allowed_clients: 'client_id_metadata_documents_block_implicitly_allowed_clients'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[
           dynamic_oauth_client_registration dynamic_client_allowed_scopes default_scopes
           oauth_jwt_access_tokens aud_claim_enabled aud_claim_refresh_backfill_enabled pkce_required
@@ -291,14 +290,16 @@ module OctridevClerk
           domains_default_role_id: 'domains_default_role_id'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[
           enabled max_allowed_memberships admin_delete_enabled domains_enabled slug_disabled
           creator_role_id domains_default_role_id
         ].freeze
 
-        attr_reader :enabled, :max_allowed_memberships, :admin_delete_enabled, :domains_enabled,
+        attr_reader :enabled,
+                    :max_allowed_memberships,
+                    :admin_delete_enabled,
+                    :domains_enabled,
                     :slug_disabled
         # @return [Array_of_String] Specify which enrollment modes to enable for your
         #   Organization Domains. Supported modes are 'automatic_invitation' &

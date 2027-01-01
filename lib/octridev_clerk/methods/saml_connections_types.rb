@@ -16,8 +16,7 @@ module OctridevClerk
           last_name: 'last_name'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :user_id, :email_address, :first_name, :last_name
@@ -182,8 +181,7 @@ module OctridevClerk
           last_name: 'last_name'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :user_id, :email_address, :first_name, :last_name
@@ -365,7 +363,7 @@ module OctridevClerk
         EMAIL_ADDRESS = 'email_address'
         CUSTOM_ATTRIBUTE = 'custom_attribute'
         OFF = 'off'
-        VALUES = ['email_address', 'custom_attribute', 'off'].freeze
+        VALUES = %w[email_address custom_attribute off].freeze
         def self.from_value(value)
           value
         end
@@ -375,7 +373,7 @@ module OctridevClerk
         EMAIL_ADDRESS = 'email_address'
         CUSTOM_ATTRIBUTE = 'custom_attribute'
         OFF = 'off'
-        VALUES = ['email_address', 'custom_attribute', 'off'].freeze
+        VALUES = %w[email_address custom_attribute off].freeze
         def self.from_value(value)
           value
         end
@@ -386,7 +384,7 @@ module OctridevClerk
         SAML_OKTA = 'saml_okta'
         SAML_GOOGLE = 'saml_google'
         SAML_MICROSOFT = 'saml_microsoft'
-        VALUES = ['saml_custom', 'saml_okta', 'saml_google', 'saml_microsoft'].freeze
+        VALUES = %w[saml_custom saml_okta saml_google saml_microsoft].freeze
         def self.from_value(value)
           value
         end

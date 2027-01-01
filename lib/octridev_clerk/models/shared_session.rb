@@ -40,8 +40,15 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[actor last_active_organization_id latest_activity tasks].freeze
 
-    attr_reader :id, :user_id, :client_id, :actor, :status, :last_active_organization_id,
-                :last_active_at, :latest_activity, :tasks
+    attr_reader :id,
+                :user_id,
+                :client_id,
+                :actor,
+                :status,
+                :last_active_organization_id,
+                :last_active_at,
+                :latest_activity,
+                :tasks
     # @return [SessionObject] String representing the object's type. Objects of
     #   the same type share the same value.
     attr_reader :object
@@ -89,8 +96,8 @@ module OctridevClerk
     ABANDONED = 'abandoned'
     REPLACED = 'replaced'
     PENDING = 'pending'
-    VALUES = [
-      'active', 'revoked', 'ended', 'expired', 'removed', 'abandoned', 'replaced', 'pending'
+    VALUES = %w[
+      active revoked ended expired removed abandoned replaced pending
     ].freeze
     def self.from_value(value)
       value
@@ -110,12 +117,18 @@ module OctridevClerk
       country: 'country'
     }.freeze
     REQUIRED_FIELDS = %i[object id is_mobile].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
-    attr_reader :object, :id, :device_type, :is_mobile, :browser_name, :browser_version, :ip_address,
-                :city, :country
+    attr_reader :object,
+                :id,
+                :device_type,
+                :is_mobile,
+                :browser_name,
+                :browser_version,
+                :ip_address,
+                :city,
+                :country
 
     def initialize(**attributes)
       SdkModel.assign(self, attributes)
@@ -140,8 +153,7 @@ module OctridevClerk
       key: 'key'
     }.freeze
     REQUIRED_FIELDS = %i[key].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :key

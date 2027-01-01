@@ -72,7 +72,7 @@ module OctridevClerk
       module CreateBulkInvitationsItemTemplateSlug
         INVITATION = 'invitation'
         WAITLIST_INVITATION = 'waitlist_invitation'
-        VALUES = ['invitation', 'waitlist_invitation'].freeze
+        VALUES = %w[invitation waitlist_invitation].freeze
         def self.from_value(value)
           value
         end
@@ -81,7 +81,7 @@ module OctridevClerk
       module CreateInvitationTemplateSlug
         INVITATION = 'invitation'
         WAITLIST_INVITATION = 'waitlist_invitation'
-        VALUES = ['invitation', 'waitlist_invitation'].freeze
+        VALUES = %w[invitation waitlist_invitation].freeze
         def self.from_value(value)
           value
         end

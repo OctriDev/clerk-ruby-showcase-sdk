@@ -14,8 +14,7 @@ module OctridevClerk
           seconds_until_expiration: 'seconds_until_expiration'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :organization_id, :it_contact_id, :scopes, :seconds_until_expiration
@@ -116,8 +115,7 @@ module OctridevClerk
           revocation_reason: 'revocation_reason'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[revocation_reason].freeze
 
         attr_reader :revocation_reason
@@ -246,7 +244,7 @@ module OctridevClerk
         Validation.if_given(it_contact_id) { Validation.validate_length('it_contact_id', it_contact_id, min: 1) }
 
         Validation.if_given(seconds_until_expiration) do
-          Validation.validate_range('seconds_until_expiration', seconds_until_expiration, max: 86400, exclusive_min: 0)
+          Validation.validate_range('seconds_until_expiration', seconds_until_expiration, max: 86_400, exclusive_min: 0)
         end
 
         SdkClient.request(

@@ -18,8 +18,7 @@ module OctridevClerk
           role_set_key: 'role_set_key'
         }.freeze
         REQUIRED_FIELDS = %i[name].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[
           created_by private_metadata public_metadata slug max_allowed_memberships created_at
           role_set_key
@@ -150,8 +149,7 @@ module OctridevClerk
           private_metadata: 'private_metadata'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [Hash] Metadata saved on the organization, that is visible to both
@@ -186,8 +184,7 @@ module OctridevClerk
           private_metadata: 'private_metadata'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [Hash] Metadata saved on the organization, that is visible to both
@@ -223,8 +220,7 @@ module OctridevClerk
           file: 'file'
         }.freeze
         REQUIRED_FIELDS = %i[file].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :file

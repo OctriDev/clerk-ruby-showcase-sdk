@@ -184,8 +184,7 @@ module OctridevClerk
       currency_symbol: 'currency_symbol'
     }.freeze
     REQUIRED_FIELDS = %i[amount amount_formatted currency currency_symbol].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The amount in cents.
@@ -441,7 +440,7 @@ module OctridevClerk
     CARD = 'card'
     LINK = 'link'
     PAYER_CREDITS = 'payer-credits'
-    VALUES = ['card', 'link', 'payer-credits'].freeze
+    VALUES = %w[card link payer-credits].freeze
     def self.from_value(value)
       value
     end
@@ -450,7 +449,7 @@ module OctridevClerk
   module CommercePaymentMethodResponseStatus
     ACTIVE = 'active'
     DISCONNECTED = 'disconnected'
-    VALUES = ['active', 'disconnected'].freeze
+    VALUES = %w[active disconnected].freeze
     def self.from_value(value)
       value
     end

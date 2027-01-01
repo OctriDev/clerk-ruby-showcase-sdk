@@ -78,7 +78,7 @@ module OctridevClerk
     ACCEPTED = 'accepted'
     REVOKED = 'revoked'
     EXPIRED = 'expired'
-    VALUES = ['pending', 'accepted', 'revoked', 'expired'].freeze
+    VALUES = %w[pending accepted revoked expired].freeze
     def self.from_value(value)
       value
     end

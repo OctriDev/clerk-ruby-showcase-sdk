@@ -72,6 +72,7 @@ module OctridevClerk
   # blocklist.
   class InstanceCommunication
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       blocked_country_codes: 'blocked_country_codes'
@@ -205,8 +206,11 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = [].freeze
 
-    attr_reader :allowlist, :blocklist, :allowlist_blocklist_disabled_on_sign_in,
-                :block_email_subaddresses, :block_disposable_email_domains
+    attr_reader :allowlist,
+                :blocklist,
+                :allowlist_blocklist_disabled_on_sign_in,
+                :block_email_subaddresses,
+                :block_disposable_email_domains
     # @return [InstanceRestrictionsObject] String representing the object's type.
     #   Objects of the same type share the same value.
     attr_reader :object
@@ -334,6 +338,7 @@ module OctridevClerk
 
   class OrganizationSettings
     include ::Enumerable
+
     FIELDS = {
       object: 'object',
       enabled: 'enabled',
@@ -364,8 +369,14 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[initial_role_set_key].freeze
 
-    attr_reader :enabled, :max_allowed_memberships, :max_allowed_roles, :max_role_sets_allowed,
-                :max_allowed_domains, :domains_enabled, :slug_disabled, :domains_enrollment_modes
+    attr_reader :enabled,
+                :max_allowed_memberships,
+                :max_allowed_roles,
+                :max_role_sets_allowed,
+                :max_allowed_domains,
+                :domains_enabled,
+                :slug_disabled,
+                :domains_enrollment_modes
     # @return [OrganizationSettingsObject] String representing the object's type.
     #   Objects of the same type share the same value.
     attr_reader :object
@@ -412,7 +423,7 @@ module OctridevClerk
     MANUAL_INVITATION = 'manual_invitation'
     AUTOMATIC_INVITATION = 'automatic_invitation'
     AUTOMATIC_SUGGESTION = 'automatic_suggestion'
-    VALUES = ['manual_invitation', 'automatic_invitation', 'automatic_suggestion'].freeze
+    VALUES = %w[manual_invitation automatic_invitation automatic_suggestion].freeze
     def self.from_value(value)
       value
     end

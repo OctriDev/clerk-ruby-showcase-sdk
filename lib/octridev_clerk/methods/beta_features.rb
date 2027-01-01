@@ -14,8 +14,7 @@ module OctridevClerk
           test_mode: 'test_mode'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[
           restricted_to_allowlist from_email_address progressive_sign_up test_mode
         ].freeze
@@ -61,8 +60,7 @@ module OctridevClerk
           is_secondary: 'is_secondary'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The new home URL of the production instance e.g.
@@ -95,8 +93,7 @@ module OctridevClerk
           is_secondary: 'is_secondary'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The new home URL of the production instance e.g.

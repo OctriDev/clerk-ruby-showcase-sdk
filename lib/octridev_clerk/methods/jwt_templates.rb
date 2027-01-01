@@ -17,8 +17,7 @@ module OctridevClerk
           signing_key: 'signing_key'
         }.freeze
         REQUIRED_FIELDS = %i[name claims].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[lifetime allowed_clock_skew signing_algorithm signing_key].freeze
 
         # @return [String] JWT template name
@@ -69,8 +68,7 @@ module OctridevClerk
           signing_key: 'signing_key'
         }.freeze
         REQUIRED_FIELDS = %i[name claims].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[lifetime allowed_clock_skew signing_algorithm signing_key].freeze
 
         # @return [String] JWT template name
@@ -176,7 +174,7 @@ module OctridevClerk
         signing_key: nil,
         request_options: nil
       )
-        Validation.if_given(lifetime) { Validation.validate_range('lifetime', lifetime, min: 30, max: 315360000) }
+        Validation.if_given(lifetime) { Validation.validate_range('lifetime', lifetime, min: 30, max: 315_360_000) }
 
         Validation.if_given(allowed_clock_skew) do
           Validation.validate_range('allowed_clock_skew', allowed_clock_skew, min: 0, max: 300)
@@ -265,7 +263,7 @@ module OctridevClerk
         signing_key: nil,
         request_options: nil
       )
-        Validation.if_given(lifetime) { Validation.validate_range('lifetime', lifetime, min: 30, max: 315360000) }
+        Validation.if_given(lifetime) { Validation.validate_range('lifetime', lifetime, min: 30, max: 315_360_000) }
 
         Validation.if_given(allowed_clock_skew) do
           Validation.validate_range('allowed_clock_skew', allowed_clock_skew, min: 0, max: 300)

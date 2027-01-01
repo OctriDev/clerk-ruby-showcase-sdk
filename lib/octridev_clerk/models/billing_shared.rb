@@ -195,7 +195,7 @@ module OctridevClerk
     CARD = 'card'
     APPLE_PAY = 'apple_pay'
     GOOGLE_PAY = 'google_pay'
-    VALUES = ['card', 'apple_pay', 'google_pay'].freeze
+    VALUES = %w[card apple_pay google_pay].freeze
     def self.from_value(value)
       value
     end
@@ -204,7 +204,7 @@ module OctridevClerk
   module CommercePaymentSourceResponseStatus
     ACTIVE = 'active'
     DISCONNECTED = 'disconnected'
-    VALUES = ['active', 'disconnected'].freeze
+    VALUES = %w[active disconnected].freeze
     def self.from_value(value)
       value
     end
@@ -423,7 +423,7 @@ module OctridevClerk
   module CommercePriceTransitionDetailsEffectiveMode
     IMMEDIATE = 'immediate'
     END_OF_PERIOD = 'end_of_period'
-    VALUES = ['immediate', 'end_of_period'].freeze
+    VALUES = %w[immediate end_of_period].freeze
     def self.from_value(value)
       value
     end
@@ -433,7 +433,7 @@ module OctridevClerk
     CANCELED = 'canceled'
     ENDED = 'ended'
     ABANDONED = 'abandoned'
-    VALUES = ['canceled', 'ended', 'abandoned'].freeze
+    VALUES = %w[canceled ended abandoned].freeze
     def self.from_value(value)
       value
     end
@@ -661,7 +661,7 @@ module OctridevClerk
   module CommerceSubscriptionItem2PlanPeriod
     MONTH = 'month'
     ANNUAL = 'annual'
-    VALUES = ['month', 'annual'].freeze
+    VALUES = %w[month annual].freeze
     def self.from_value(value)
       value
     end
@@ -674,7 +674,7 @@ module OctridevClerk
     UPCOMING = 'upcoming'
     INCOMPLETE = 'incomplete'
     ABANDONED = 'abandoned'
-    VALUES = ['active', 'ended', 'past_due', 'upcoming', 'incomplete', 'abandoned'].freeze
+    VALUES = %w[active ended past_due upcoming incomplete abandoned].freeze
     def self.from_value(value)
       value
     end

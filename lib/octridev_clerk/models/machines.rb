@@ -186,6 +186,7 @@ module OctridevClerk
 
   class MachineList
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'

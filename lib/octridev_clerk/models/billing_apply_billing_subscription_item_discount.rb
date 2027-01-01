@@ -9,8 +9,7 @@ module OctridevClerk
       discount_id: 'discount_id'
     }.freeze
     REQUIRED_FIELDS = %i[discount_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The ID of the discount to apply to the subscription item.
@@ -172,7 +171,7 @@ module OctridevClerk
     PENDING = 'pending'
     PAID = 'paid'
     FAILED = 'failed'
-    VALUES = ['pending', 'paid', 'failed'].freeze
+    VALUES = %w[pending paid failed].freeze
     def self.from_value(value)
       value
     end
@@ -273,7 +272,7 @@ module OctridevClerk
     MONTH = 'month'
     ANNUAL = 'annual'
     BOTH = 'both'
-    VALUES = ['month', 'annual', 'both'].freeze
+    VALUES = %w[month annual both].freeze
     def self.from_value(value)
       value
     end
@@ -465,7 +464,7 @@ module OctridevClerk
   module BillingStatementStatus
     OPEN = 'open'
     CLOSED = 'closed'
-    VALUES = ['open', 'closed'].freeze
+    VALUES = %w[open closed].freeze
     def self.from_value(value)
       value
     end
@@ -583,7 +582,7 @@ module OctridevClerk
   module CommerceDiscountRedemptionResponseEffect
     PERCENTAGE = 'percentage'
     FIXED_AMOUNT = 'fixed_amount'
-    VALUES = ['percentage', 'fixed_amount'].freeze
+    VALUES = %w[percentage fixed_amount].freeze
     def self.from_value(value)
       value
     end
@@ -601,7 +600,7 @@ module OctridevClerk
     PROMOTION = 'promotion'
     MANUAL = 'manual'
     PROMO_CODE = 'promo_code'
-    VALUES = ['promotion', 'manual', 'promo_code'].freeze
+    VALUES = %w[promotion manual promo_code].freeze
     def self.from_value(value)
       value
     end
@@ -611,7 +610,7 @@ module OctridevClerk
     ACTIVE = 'active'
     EXHAUSTED = 'exhausted'
     REMOVED = 'removed'
-    VALUES = ['active', 'exhausted', 'removed'].freeze
+    VALUES = %w[active exhausted removed].freeze
     def self.from_value(value)
       value
     end

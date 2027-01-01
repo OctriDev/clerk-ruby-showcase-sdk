@@ -16,8 +16,7 @@ module OctridevClerk
       profile_image_url: 'profile_image_url'
     }.freeze
     REQUIRED_FIELDS = %i[first_name last_name has_image identifier username profile_image_url].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[first_name last_name username profile_image_url].freeze
 
     attr_reader :first_name, :last_name, :image_url, :has_image, :identifier, :username
@@ -104,6 +103,7 @@ module OctridevClerk
   module SSOBypassAllowlistUsers
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevClerk::SSOBypassAllowlistUser.from_hash(item) }
     end
   end

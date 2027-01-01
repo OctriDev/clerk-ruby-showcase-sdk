@@ -10,8 +10,7 @@ module OctridevClerk
       display_name: 'display_name'
     }.freeze
     REQUIRED_FIELDS = %i[id display_name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :id, :display_name
@@ -217,7 +216,7 @@ module OctridevClerk
   module TrustedDevicePlatform
     IOS = 'ios'
     ANDROID = 'android'
-    VALUES = ['ios', 'android'].freeze
+    VALUES = %w[ios android].freeze
     def self.from_value(value)
       value
     end
@@ -226,7 +225,7 @@ module OctridevClerk
   module TrustedDeviceStatus
     ACTIVE = 'active'
     REVOKED = 'revoked'
-    VALUES = ['active', 'revoked'].freeze
+    VALUES = %w[active revoked].freeze
     def self.from_value(value)
       value
     end
@@ -234,6 +233,7 @@ module OctridevClerk
 
   class TrustedDeviceList
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -379,12 +379,34 @@ module OctridevClerk
       verification_attempts_remaining create_organizations_limit last_active_at legal_accepted_at scim
     ].freeze
 
-    attr_reader :id, :external_id, :primary_email_address_id, :primary_phone_number_id,
-                :primary_web3_wallet_id, :username, :first_name, :last_name, :locale, :timezone,
-                :profile_image_url, :image_url, :has_image, :public_metadata, :private_metadata,
-                :unsafe_metadata, :email_addresses, :phone_numbers, :web3_wallets, :passkeys,
-                :password_enabled, :two_factor_enabled, :totp_enabled, :backup_code_enabled,
-                :external_accounts, :saml_accounts, :enterprise_accounts, :organization_memberships
+    attr_reader :id,
+                :external_id,
+                :primary_email_address_id,
+                :primary_phone_number_id,
+                :primary_web3_wallet_id,
+                :username,
+                :first_name,
+                :last_name,
+                :locale,
+                :timezone,
+                :profile_image_url,
+                :image_url,
+                :has_image,
+                :public_metadata,
+                :private_metadata,
+                :unsafe_metadata,
+                :email_addresses,
+                :phone_numbers,
+                :web3_wallets,
+                :passkeys,
+                :password_enabled,
+                :two_factor_enabled,
+                :totp_enabled,
+                :backup_code_enabled,
+                :external_accounts,
+                :saml_accounts,
+                :enterprise_accounts,
+                :organization_memberships
     # @return [UserObject] String representing the object's type. Objects of the
     #   same type share the same value.
     attr_reader :object
@@ -478,7 +500,7 @@ module OctridevClerk
     ACCEPTED = 'accepted'
     REVOKED = 'revoked'
     EXPIRED = 'expired'
-    VALUES = ['pending', 'accepted', 'revoked', 'expired'].freeze
+    VALUES = %w[pending accepted revoked expired].freeze
     def self.from_value(value)
       value
     end
@@ -486,6 +508,7 @@ module OctridevClerk
 
   class VerificationGoogleOneTap
     include ExternalAccountWithVerificationVerification
+
     FIELDS = {
       object: 'object',
       status: 'status',
@@ -549,7 +572,7 @@ module OctridevClerk
   module VerificationGoogleOneTapStatus
     UNVERIFIED = 'unverified'
     VERIFIED = 'verified'
-    VALUES = ['unverified', 'verified'].freeze
+    VALUES = %w[unverified verified].freeze
     def self.from_value(value)
       value
     end
@@ -566,6 +589,7 @@ module OctridevClerk
   class VerificationOauth
     include ExternalAccountWithVerificationVerification
     include EnterpriseAccountVerification
+
     FIELDS = {
       object: 'object',
       status: 'status',
@@ -590,8 +614,14 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[error attempts verified_at_client].freeze
 
-    attr_reader :object, :status, :strategy, :external_verification_redirect_url, :error, :expire_at,
-                :attempts, :verified_at_client
+    attr_reader :object,
+                :status,
+                :strategy,
+                :external_verification_redirect_url,
+                :error,
+                :expire_at,
+                :attempts,
+                :verified_at_client
 
     def initialize(**attributes)
       SdkModel.assign(self, attributes)
@@ -627,7 +657,7 @@ module OctridevClerk
     FAILED = 'failed'
     EXPIRED = 'expired'
     TRANSFERABLE = 'transferable'
-    VALUES = ['unverified', 'verified', 'failed', 'expired', 'transferable'].freeze
+    VALUES = %w[unverified verified failed expired transferable].freeze
     def self.from_value(value)
       value
     end
@@ -661,7 +691,13 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[message attempts expire_at verified_at_client].freeze
 
-    attr_reader :object, :status, :strategy, :nonce, :message, :attempts, :expire_at,
+    attr_reader :object,
+                :status,
+                :strategy,
+                :nonce,
+                :message,
+                :attempts,
+                :expire_at,
                 :verified_at_client
 
     def initialize(**attributes)

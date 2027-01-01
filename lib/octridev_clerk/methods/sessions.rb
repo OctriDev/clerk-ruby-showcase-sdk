@@ -12,8 +12,7 @@ module OctridevClerk
           active_organization_id: 'active_organization_id'
         }.freeze
         REQUIRED_FIELDS = %i[user_id].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The ID representing the user
@@ -96,8 +95,7 @@ module OctridevClerk
           expires_in_seconds: 'expires_in_seconds'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[expires_in_seconds].freeze
 
         # @return [Integer] Use this parameter to override the default session token
@@ -161,8 +159,7 @@ module OctridevClerk
           expires_in_seconds: 'expires_in_seconds'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[expires_in_seconds].freeze
 
         # @return [Integer] Use this parameter to override the JWT lifetime.
@@ -239,7 +236,7 @@ module OctridevClerk
       module RefreshSessionFormat
         TOKEN = 'token'
         COOKIE = 'cookie'
-        VALUES = ['token', 'cookie'].freeze
+        VALUES = %w[token cookie].freeze
         def self.from_value(value)
           value
         end
@@ -499,7 +496,7 @@ module OctridevClerk
         request_options: nil
       )
         Validation.if_given(expires_in_seconds) do
-          Validation.validate_range('expires_in_seconds', expires_in_seconds, min: 30, max: 315360000)
+          Validation.validate_range('expires_in_seconds', expires_in_seconds, min: 30, max: 315_360_000)
         end
 
         SdkClient.request(
@@ -543,7 +540,7 @@ module OctridevClerk
         request_options: nil
       )
         Validation.if_given(expires_in_seconds) do
-          Validation.validate_range('expires_in_seconds', expires_in_seconds, min: 30, max: 315360000)
+          Validation.validate_range('expires_in_seconds', expires_in_seconds, min: 30, max: 315_360_000)
         end
 
         SdkClient.request(

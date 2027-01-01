@@ -54,10 +54,27 @@ module OctridevClerk
       created_session_id created_user_id legal_accepted_at timezone locale
     ].freeze
 
-    attr_reader :object, :id, :status, :required_fields, :optional_fields, :missing_fields,
-                :unverified_fields, :verifications, :username, :email_address, :phone_number,
-                :web3_wallet, :password_enabled, :first_name, :last_name, :unsafe_metadata,
-                :public_metadata, :custom_action, :external_id, :created_session_id, :created_user_id,
+    attr_reader :object,
+                :id,
+                :status,
+                :required_fields,
+                :optional_fields,
+                :missing_fields,
+                :unverified_fields,
+                :verifications,
+                :username,
+                :email_address,
+                :phone_number,
+                :web3_wallet,
+                :password_enabled,
+                :first_name,
+                :last_name,
+                :unsafe_metadata,
+                :public_metadata,
+                :custom_action,
+                :external_id,
+                :created_session_id,
+                :created_user_id,
                 :external_account
     # @return [Integer] Unix timestamp at which the user abandoned the sign up
     #   attempt.
@@ -101,7 +118,7 @@ module OctridevClerk
     MISSING_REQUIREMENTS = 'missing_requirements'
     COMPLETE = 'complete'
     ABANDONED = 'abandoned'
-    VALUES = ['missing_requirements', 'complete', 'abandoned'].freeze
+    VALUES = %w[missing_requirements complete abandoned].freeze
     def self.from_value(value)
       value
     end

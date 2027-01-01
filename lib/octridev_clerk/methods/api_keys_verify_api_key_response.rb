@@ -38,8 +38,18 @@ module OctridevClerk
           description claims revocation_reason expiration created_by last_used_at
         ].freeze
 
-        attr_reader :object, :id, :type, :subject, :name, :description, :claims, :scopes, :revoked,
-                    :revocation_reason, :expired, :created_by
+        attr_reader :object,
+                    :id,
+                    :type,
+                    :subject,
+                    :name,
+                    :description,
+                    :claims,
+                    :scopes,
+                    :revoked,
+                    :revocation_reason,
+                    :expired,
+                    :created_by
         # @return [Float] The timestamp for when the API key will expire, in
         #   milliseconds
         attr_reader :expiration

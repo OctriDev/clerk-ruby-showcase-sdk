@@ -7,7 +7,7 @@ module OctridevClerk
   module GetTemplateListTemplateType
     EMAIL = 'email'
     SMS = 'sms'
-    VALUES = ['email', 'sms'].freeze
+    VALUES = %w[email sms].freeze
     def self.from_value(value)
       value
     end
@@ -16,7 +16,7 @@ module OctridevClerk
   module GetTemplateTemplateType
     EMAIL = 'email'
     SMS = 'sms'
-    VALUES = ['email', 'sms'].freeze
+    VALUES = %w[email sms].freeze
     def self.from_value(value)
       value
     end
@@ -25,7 +25,7 @@ module OctridevClerk
   module RevertTemplateTemplateType
     EMAIL = 'email'
     SMS = 'sms'
-    VALUES = ['email', 'sms'].freeze
+    VALUES = %w[email sms].freeze
     def self.from_value(value)
       value
     end
@@ -66,7 +66,11 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[instance_id subject].freeze
 
-    attr_reader :id, :from_email_name, :reply_to_email_name, :delivered_by_clerk, :enabled,
+    attr_reader :id,
+                :from_email_name,
+                :reply_to_email_name,
+                :delivered_by_clerk,
+                :enabled,
                 :flagged_as_suspicious
     # @return [TemplateObject] String representing the object's type. Objects of
     #   the same type share the same value.
@@ -140,7 +144,7 @@ module OctridevClerk
   module ToggleTemplateDeliveryTemplateType
     EMAIL = 'email'
     SMS = 'sms'
-    VALUES = ['email', 'sms'].freeze
+    VALUES = %w[email sms].freeze
     def self.from_value(value)
       value
     end
@@ -149,7 +153,7 @@ module OctridevClerk
   module UpsertTemplateTemplateType
     EMAIL = 'email'
     SMS = 'sms'
-    VALUES = ['email', 'sms'].freeze
+    VALUES = %w[email sms].freeze
     def self.from_value(value)
       value
     end

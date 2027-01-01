@@ -11,8 +11,7 @@ module OctridevClerk
       expires_at: 'expires_at'
     }.freeze
     REQUIRED_FIELDS = %i[certificate issued_at expires_at].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[issued_at expires_at].freeze
 
     # @return [String] The X.509 certificate, base64 DER without PEM armor
@@ -100,11 +99,29 @@ module OctridevClerk
       idp_metadata_url idp_metadata organization_id enterprise_connection_id
     ].freeze
 
-    attr_reader :object, :id, :name, :domain, :domains, :idp_entity_id, :idp_sso_url, :idp_certificate,
-                :idp_metadata_url, :idp_metadata, :acs_url, :sp_entity_id, :sp_metadata_url,
-                :organization_id, :attribute_mapping, :active, :provider, :user_count,
-                :sync_user_attributes, :allow_subdomains, :allow_idp_initiated,
-                :disable_additional_identifications, :allow_organization_account_linking,
+    attr_reader :object,
+                :id,
+                :name,
+                :domain,
+                :domains,
+                :idp_entity_id,
+                :idp_sso_url,
+                :idp_certificate,
+                :idp_metadata_url,
+                :idp_metadata,
+                :acs_url,
+                :sp_entity_id,
+                :sp_metadata_url,
+                :organization_id,
+                :attribute_mapping,
+                :active,
+                :provider,
+                :user_count,
+                :sync_user_attributes,
+                :allow_subdomains,
+                :allow_idp_initiated,
+                :disable_additional_identifications,
+                :allow_organization_account_linking,
                 :enterprise_connection_id
     # @return [Integer] Unix timestamp (milliseconds) of the start of the IdP
     #   certificate validity window (X.509 NotBefore). Null when no certificate is
@@ -162,8 +179,7 @@ module OctridevClerk
       last_name: 'last_name'
     }.freeze
     REQUIRED_FIELDS = %i[user_id email_address first_name last_name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :user_id, :email_address, :first_name, :last_name
@@ -229,7 +245,7 @@ module OctridevClerk
     EMAIL_ADDRESS = 'email_address'
     CUSTOM_ATTRIBUTE = 'custom_attribute'
     OFF = 'off'
-    VALUES = ['email_address', 'custom_attribute', 'off'].freeze
+    VALUES = %w[email_address custom_attribute off].freeze
     def self.from_value(value)
       value
     end
@@ -237,6 +253,7 @@ module OctridevClerk
 
   class SAMLConnections
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'

@@ -13,8 +13,7 @@ module OctridevClerk
           proxy_url: 'proxy_url'
         }.freeze
         REQUIRED_FIELDS = %i[name is_satellite].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[proxy_url].freeze
 
         # @return [String] The new domain name. Can contain the port for development
@@ -55,8 +54,7 @@ module OctridevClerk
           is_secondary: 'is_secondary'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[name proxy_url is_secondary].freeze
 
         # @return [String] The new domain name. For development instances, can contain

@@ -11,8 +11,7 @@ module OctridevClerk
           url: 'url'
         }.freeze
         REQUIRED_FIELDS = %i[url].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The full URL value prefixed with `` or a custom scheme e.g.

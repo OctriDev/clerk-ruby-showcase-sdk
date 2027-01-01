@@ -12,8 +12,7 @@ module OctridevClerk
           notify: 'notify'
         }.freeze
         REQUIRED_FIELDS = %i[identifier].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The identifier to be added in the allow-list. This can be
@@ -47,8 +46,7 @@ module OctridevClerk
           identifier: 'identifier'
         }.freeze
         REQUIRED_FIELDS = %i[identifier].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The identifier to be added in the block-list. This can be

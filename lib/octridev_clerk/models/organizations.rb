@@ -6,6 +6,7 @@
 module OctridevClerk
   class Organizations
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -80,10 +81,21 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[role_set_key].freeze
 
-    attr_reader :object, :id, :name, :slug, :image_url, :has_image, :members_count,
-                :missing_member_with_elevated_permissions, :pending_invitations_count,
-                :max_allowed_memberships, :admin_delete_enabled, :public_metadata, :private_metadata,
-                :created_by, :logo_url
+    attr_reader :object,
+                :id,
+                :name,
+                :slug,
+                :image_url,
+                :has_image,
+                :members_count,
+                :missing_member_with_elevated_permissions,
+                :pending_invitations_count,
+                :max_allowed_memberships,
+                :admin_delete_enabled,
+                :public_metadata,
+                :private_metadata,
+                :created_by,
+                :logo_url
     # @return [Boolean] Whether this organization can configure self-serve
     #   enterprise SSO.
     attr_reader :self_serve_sso_enabled

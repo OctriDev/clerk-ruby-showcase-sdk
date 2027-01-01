@@ -12,8 +12,7 @@ module OctridevClerk
           notify: 'notify'
         }.freeze
         REQUIRED_FIELDS = %i[email_address].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[notify].freeze
 
         # @return [String] The email address to add to the waitlist
@@ -46,8 +45,7 @@ module OctridevClerk
           ignore_existing: 'ignore_existing'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[ignore_existing].freeze
 
         # @return [Boolean] Whether an invitation should be created if there is

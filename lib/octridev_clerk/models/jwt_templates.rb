@@ -28,7 +28,13 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = [].freeze
 
-    attr_reader :object, :id, :name, :claims, :lifetime, :allowed_clock_skew, :custom_signing_key,
+    attr_reader :object,
+                :id,
+                :name,
+                :claims,
+                :lifetime,
+                :allowed_clock_skew,
+                :custom_signing_key,
                 :signing_algorithm
     # @return [Integer] Unix timestamp of creation.
     attr_reader :created_at

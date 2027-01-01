@@ -64,7 +64,7 @@ module OctridevClerk
       module CreateSignInTokenSecondFactorVerification
         FRESH = 'fresh'
         STALE = 'stale'
-        VALUES = ['fresh', 'stale'].freeze
+        VALUES = %w[fresh stale].freeze
         def self.from_value(value)
           value
         end

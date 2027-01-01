@@ -163,8 +163,7 @@ module OctridevClerk
           creator_role_key: 'creator_role_key'
         }.freeze
         REQUIRED_FIELDS = %i[role_keys].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [Array_of_String] Array of role keys to add to the role set. Must
@@ -201,8 +200,7 @@ module OctridevClerk
           to_role_key: 'to_role_key'
         }.freeze
         REQUIRED_FIELDS = %i[role_key to_role_key].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The key of the role to remove from the role set
@@ -231,7 +229,7 @@ module OctridevClerk
       module CreateRoleSetType
         INITIAL = 'initial'
         CUSTOM = 'custom'
-        VALUES = ['initial', 'custom'].freeze
+        VALUES = %w[initial custom].freeze
         def self.from_value(value)
           value
         end

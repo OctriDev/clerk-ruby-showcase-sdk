@@ -170,15 +170,16 @@ module OctridevClerk
             created_at_after: created_at_after
           ).merge(
             query_of_list_users_from_last_sign_in_at_before(
-            last_sign_in_at_before: last_sign_in_at_before,
-            last_sign_in_at_after: last_sign_in_at_after,
-            provider: provider,
-            provider_user_id: provider_user_id,
-            limit: limit,
-            offset: offset,
-            starting_after: starting_after,
-            order_by: order_by
-          )),
+              last_sign_in_at_before: last_sign_in_at_before,
+              last_sign_in_at_after: last_sign_in_at_after,
+              provider: provider,
+              provider_user_id: provider_user_id,
+              limit: limit,
+              offset: offset,
+              starting_after: starting_after,
+              order_by: order_by
+            )
+          ),
           return_type: [::OctridevClerk::User],
           decoder: :json,
           operation_id: 'list_users',

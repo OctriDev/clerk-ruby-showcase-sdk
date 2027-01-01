@@ -11,8 +11,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -74,8 +73,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -136,8 +134,7 @@ module OctridevClerk
       sub: 'sub'
     }.freeze
     REQUIRED_FIELDS = %i[sub].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :iss, :sub
@@ -226,8 +223,17 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[revocation_reason expiration].freeze
 
-    attr_reader :object, :id, :client_id, :subject, :scopes, :revoked, :revocation_reason, :expired,
-                :expiration, :created_at, :updated_at
+    attr_reader :object,
+                :id,
+                :client_id,
+                :subject,
+                :scopes,
+                :revoked,
+                :revocation_reason,
+                :expired,
+                :expiration,
+                :created_at,
+                :updated_at
     # @return [Array_of_String] The audiences of the access token. Omitted when no
     #   audience is set.
     attr_reader :aud

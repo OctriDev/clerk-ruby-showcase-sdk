@@ -38,9 +38,19 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[role_set_key].freeze
 
-    attr_reader :object, :id, :name, :slug, :image_url, :has_image, :members_count,
-                :missing_member_with_elevated_permissions, :pending_invitations_count,
-                :max_allowed_memberships, :admin_delete_enabled, :public_metadata, :private_metadata,
+    attr_reader :object,
+                :id,
+                :name,
+                :slug,
+                :image_url,
+                :has_image,
+                :members_count,
+                :missing_member_with_elevated_permissions,
+                :pending_invitations_count,
+                :max_allowed_memberships,
+                :admin_delete_enabled,
+                :public_metadata,
+                :private_metadata,
                 :created_by
     # @return [Boolean] Whether this organization can configure self-serve
     #   enterprise SSO.
@@ -92,8 +102,7 @@ module OctridevClerk
       has_image: 'has_image'
     }.freeze
     REQUIRED_FIELDS = %i[id name slug has_image].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :id, :name, :slug, :image_url, :has_image
@@ -127,8 +136,7 @@ module OctridevClerk
       identifier: 'identifier'
     }.freeze
     REQUIRED_FIELDS = %i[user_id first_name last_name image_url has_image identifier].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[first_name last_name].freeze
 
     attr_reader :user_id, :first_name, :last_name, :image_url, :has_image, :identifier
@@ -153,6 +161,7 @@ module OctridevClerk
 
   class OrganizationInvitationsWithPublicOrganizationData
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -229,8 +238,17 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[inviter_id public_inviter_data url expires_at].freeze
 
-    attr_reader :id, :email_address, :role, :role_name, :organization_id, :inviter_id, :status,
-                :public_metadata, :private_metadata, :url, :public_organization_data
+    attr_reader :id,
+                :email_address,
+                :role,
+                :role_name,
+                :organization_id,
+                :inviter_id,
+                :status,
+                :public_metadata,
+                :private_metadata,
+                :url,
+                :public_organization_data
     # @return [OrganizationInvitationWithPublicOrganizationDataObject] String
     #   representing the object's type. Objects of the same type share the same
     #   value.
@@ -361,12 +379,19 @@ module OctridevClerk
       deprovisioned: 'deprovisioned'
     }.freeze
     REQUIRED_FIELDS = %i[user_id first_name last_name profile_image_url image_url has_image].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[first_name last_name profile_image_url identifier username].freeze
 
-    attr_reader :user_id, :first_name, :last_name, :profile_image_url, :image_url, :has_image,
-                :identifier, :username, :banned, :deprovisioned
+    attr_reader :user_id,
+                :first_name,
+                :last_name,
+                :profile_image_url,
+                :image_url,
+                :has_image,
+                :identifier,
+                :username,
+                :banned,
+                :deprovisioned
 
     def initialize(**attributes)
       SdkModel.assign(self, attributes)
@@ -388,6 +413,7 @@ module OctridevClerk
 
   class OrganizationMemberships
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'

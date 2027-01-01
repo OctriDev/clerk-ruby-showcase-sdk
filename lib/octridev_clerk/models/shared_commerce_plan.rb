@@ -363,7 +363,7 @@ module OctridevClerk
     ENDED = 'ended'
     ABANDONED = 'abandoned'
     INCOMPLETE = 'incomplete'
-    VALUES = ['active', 'past_due', 'canceled', 'ended', 'abandoned', 'incomplete'].freeze
+    VALUES = %w[active past_due canceled ended abandoned incomplete].freeze
     def self.from_value(value)
       value
     end
@@ -581,7 +581,7 @@ module OctridevClerk
   module CommerceSubscriptionItemPlanPeriod
     MONTH = 'month'
     ANNUAL = 'annual'
-    VALUES = ['month', 'annual'].freeze
+    VALUES = %w[month annual].freeze
     def self.from_value(value)
       value
     end
@@ -596,8 +596,8 @@ module OctridevClerk
     UPCOMING = 'upcoming'
     INCOMPLETE = 'incomplete'
     ABANDONED = 'abandoned'
-    VALUES = [
-      'active', 'canceled', 'expired', 'ended', 'past_due', 'upcoming', 'incomplete', 'abandoned'
+    VALUES = %w[
+      active canceled expired ended past_due upcoming incomplete abandoned
     ].freeze
     def self.from_value(value)
       value

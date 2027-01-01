@@ -18,11 +18,16 @@ module OctridevClerk
           seconds_until_expiration: 'seconds_until_expiration'
         }.freeze
         REQUIRED_FIELDS = %i[name subject].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[description claims created_by seconds_until_expiration].freeze
 
-        attr_reader :type, :name, :description, :subject, :claims, :scopes, :created_by,
+        attr_reader :type,
+                    :name,
+                    :description,
+                    :subject,
+                    :claims,
+                    :scopes,
+                    :created_by,
                     :seconds_until_expiration
 
         # @param clear [Array<Symbol>] The fields to send as null. Any other nil is left out.
@@ -77,8 +82,19 @@ module OctridevClerk
           description claims revocation_reason expiration created_by last_used_at
         ].freeze
 
-        attr_reader :object, :id, :type, :subject, :name, :description, :claims, :scopes, :secret,
-                    :revoked, :revocation_reason, :expired, :created_by
+        attr_reader :object,
+                    :id,
+                    :type,
+                    :subject,
+                    :name,
+                    :description,
+                    :claims,
+                    :scopes,
+                    :secret,
+                    :revoked,
+                    :revocation_reason,
+                    :expired,
+                    :created_by
         # @return [Float] The timestamp for when the API key will expire, in
         #   milliseconds
         attr_reader :expiration
@@ -142,8 +158,18 @@ module OctridevClerk
           description claims revocation_reason expiration created_by last_used_at
         ].freeze
 
-        attr_reader :object, :id, :type, :subject, :name, :description, :claims, :scopes, :revoked,
-                    :revocation_reason, :expired, :created_by
+        attr_reader :object,
+                    :id,
+                    :type,
+                    :subject,
+                    :name,
+                    :description,
+                    :claims,
+                    :scopes,
+                    :revoked,
+                    :revocation_reason,
+                    :expired,
+                    :created_by
         # @return [Float] The timestamp for when the API key will expire, in
         #   milliseconds
         attr_reader :expiration
@@ -177,6 +203,7 @@ module OctridevClerk
 
       class ListApiKeysResponse
         include ::Enumerable
+
         FIELDS = {
           data: 'data',
           total_count: 'total_count'
@@ -246,8 +273,18 @@ module OctridevClerk
           description claims revocation_reason expiration created_by last_used_at
         ].freeze
 
-        attr_reader :object, :id, :type, :subject, :name, :description, :claims, :scopes, :revoked,
-                    :revocation_reason, :expired, :created_by
+        attr_reader :object,
+                    :id,
+                    :type,
+                    :subject,
+                    :name,
+                    :description,
+                    :claims,
+                    :scopes,
+                    :revoked,
+                    :revocation_reason,
+                    :expired,
+                    :created_by
         # @return [Float] The timestamp for when the API key will expire, in
         #   milliseconds
         attr_reader :expiration
@@ -288,8 +325,7 @@ module OctridevClerk
           seconds_until_expiration: 'seconds_until_expiration'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[claims description seconds_until_expiration].freeze
 
         attr_reader :claims, :scopes, :description, :subject, :seconds_until_expiration
@@ -345,8 +381,18 @@ module OctridevClerk
           description claims revocation_reason expiration created_by last_used_at
         ].freeze
 
-        attr_reader :object, :id, :type, :subject, :name, :description, :claims, :scopes, :revoked,
-                    :revocation_reason, :expired, :created_by
+        attr_reader :object,
+                    :id,
+                    :type,
+                    :subject,
+                    :name,
+                    :description,
+                    :claims,
+                    :scopes,
+                    :revoked,
+                    :revocation_reason,
+                    :expired,
+                    :created_by
         # @return [Float] The timestamp for when the API key will expire, in
         #   milliseconds
         attr_reader :expiration
@@ -420,8 +466,7 @@ module OctridevClerk
           secret: 'secret'
         }.freeze
         REQUIRED_FIELDS = %i[secret].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :secret
@@ -449,8 +494,7 @@ module OctridevClerk
           revocation_reason: 'revocation_reason'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[revocation_reason].freeze
 
         attr_reader :revocation_reason
@@ -506,8 +550,18 @@ module OctridevClerk
           description claims revocation_reason expiration created_by last_used_at
         ].freeze
 
-        attr_reader :object, :id, :type, :subject, :name, :description, :claims, :scopes, :revoked,
-                    :revocation_reason, :expired, :created_by
+        attr_reader :object,
+                    :id,
+                    :type,
+                    :subject,
+                    :name,
+                    :description,
+                    :claims,
+                    :scopes,
+                    :revoked,
+                    :revocation_reason,
+                    :expired,
+                    :created_by
         # @return [Float] The timestamp for when the API key will expire, in
         #   milliseconds
         attr_reader :expiration
@@ -544,8 +598,7 @@ module OctridevClerk
           secret: 'secret'
         }.freeze
         REQUIRED_FIELDS = %i[secret].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :secret

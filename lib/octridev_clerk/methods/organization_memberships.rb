@@ -14,8 +14,7 @@ module OctridevClerk
           private_metadata: 'private_metadata'
         }.freeze
         REQUIRED_FIELDS = %i[user_id role].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[public_metadata private_metadata].freeze
 
         # @return [String] The ID of the user that will be added as a member in the
@@ -55,8 +54,7 @@ module OctridevClerk
           role: 'role'
         }.freeze
         REQUIRED_FIELDS = %i[role].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The new role of the given membership.
@@ -86,8 +84,7 @@ module OctridevClerk
           private_metadata: 'private_metadata'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [Hash] Metadata saved on the organization membership, that is

@@ -12,8 +12,7 @@ module OctridevClerk
           proxy_url: 'proxy_url'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The ID of the domain that will be updated.

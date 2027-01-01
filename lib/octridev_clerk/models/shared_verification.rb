@@ -8,6 +8,7 @@ module OctridevClerk
     include EmailAddressVerification
     include PhoneNumberVerification
     include Web3WalletVerification
+
     FIELDS = {
       object: 'object',
       status: 'status',
@@ -78,6 +79,7 @@ module OctridevClerk
 
   class VerificationEmailLink
     include EmailAddressVerification
+
     FIELDS = {
       object: 'object',
       status: 'status',
@@ -139,7 +141,7 @@ module OctridevClerk
     VERIFIED = 'verified'
     FAILED = 'failed'
     EXPIRED = 'expired'
-    VALUES = ['unverified', 'verified', 'failed', 'expired'].freeze
+    VALUES = %w[unverified verified failed expired].freeze
     def self.from_value(value)
       value
     end
@@ -155,6 +157,7 @@ module OctridevClerk
 
   class VerificationFromOauth
     include EmailAddressVerification
+
     FIELDS = {
       object: 'object',
       status: 'status',
@@ -215,7 +218,7 @@ module OctridevClerk
   module VerificationFromOauthStatus
     UNVERIFIED = 'unverified'
     VERIFIED = 'verified'
-    VALUES = ['unverified', 'verified'].freeze
+    VALUES = %w[unverified verified].freeze
     def self.from_value(value)
       value
     end
@@ -224,6 +227,7 @@ module OctridevClerk
   class VerificationOtp
     include EmailAddressVerification
     include PhoneNumberVerification
+
     FIELDS = {
       object: 'object',
       status: 'status',
@@ -284,7 +288,7 @@ module OctridevClerk
     VERIFIED = 'verified'
     FAILED = 'failed'
     EXPIRED = 'expired'
-    VALUES = ['unverified', 'verified', 'failed', 'expired'].freeze
+    VALUES = %w[unverified verified failed expired].freeze
     def self.from_value(value)
       value
     end
@@ -294,7 +298,7 @@ module OctridevClerk
     PHONE_CODE = 'phone_code'
     EMAIL_CODE = 'email_code'
     RESET_PASSWORD_EMAIL_CODE = 'reset_password_email_code'
-    VALUES = ['phone_code', 'email_code', 'reset_password_email_code'].freeze
+    VALUES = %w[phone_code email_code reset_password_email_code].freeze
     def self.from_value(value)
       value
     end
@@ -311,8 +315,7 @@ module OctridevClerk
       channel: 'channel'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[attempts expire_at channel].freeze
 
     # @return [String] The type of the verification object.
@@ -354,6 +357,7 @@ module OctridevClerk
     include EmailAddressVerification
     include SAMLAccountVerification
     include EnterpriseAccountVerification
+
     FIELDS = {
       object: 'object',
       status: 'status',
@@ -383,8 +387,14 @@ module OctridevClerk
       external_verification_redirect_url error expire_at attempts verified_at_client
     ].freeze
 
-    attr_reader :object, :status, :strategy, :external_verification_redirect_url, :error, :expire_at,
-                :attempts, :verified_at_client
+    attr_reader :object,
+                :status,
+                :strategy,
+                :external_verification_redirect_url,
+                :error,
+                :expire_at,
+                :attempts,
+                :verified_at_client
 
     def initialize(**attributes)
       SdkModel.assign(self, attributes)
@@ -420,7 +430,7 @@ module OctridevClerk
     FAILED = 'failed'
     EXPIRED = 'expired'
     TRANSFERABLE = 'transferable'
-    VALUES = ['unverified', 'verified', 'failed', 'expired', 'transferable'].freeze
+    VALUES = %w[unverified verified failed expired transferable].freeze
     def self.from_value(value)
       value
     end
@@ -436,6 +446,7 @@ module OctridevClerk
 
   class VerificationScim
     include EmailAddressVerification
+
     FIELDS = {
       object: 'object',
       status: 'status',
@@ -507,6 +518,7 @@ module OctridevClerk
     include EmailAddressVerification
     include SAMLAccountVerification
     include EnterpriseAccountVerification
+
     FIELDS = {
       object: 'object',
       status: 'status',
@@ -563,7 +575,7 @@ module OctridevClerk
     UNVERIFIED = 'unverified'
     VERIFIED = 'verified'
     EXPIRED = 'expired'
-    VALUES = ['unverified', 'verified', 'expired'].freeze
+    VALUES = %w[unverified verified expired].freeze
     def self.from_value(value)
       value
     end

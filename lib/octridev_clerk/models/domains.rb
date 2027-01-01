@@ -11,8 +11,7 @@ module OctridevClerk
       required: 'required'
     }.freeze
     REQUIRED_FIELDS = %i[host value required].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :host, :value
@@ -84,7 +83,7 @@ module OctridevClerk
     ALREADY_SATISFIED = 'already_satisfied'
     SAFE_TO_CREATE = 'safe_to_create'
     MANUAL_RESOLUTION_REQUIRED = 'manual_resolution_required'
-    VALUES = ['already_satisfied', 'safe_to_create', 'manual_resolution_required'].freeze
+    VALUES = %w[already_satisfied safe_to_create manual_resolution_required].freeze
     def self.from_value(value)
       value
     end
@@ -93,7 +92,7 @@ module OctridevClerk
   module DNSTargetRecordType
     CNAME = 'CNAME'
     TXT = 'TXT'
-    VALUES = ['CNAME', 'TXT'].freeze
+    VALUES = %w[CNAME TXT].freeze
     def self.from_value(value)
       value
     end
@@ -164,6 +163,7 @@ module OctridevClerk
 
   class Domains
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'

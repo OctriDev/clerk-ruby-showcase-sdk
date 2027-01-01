@@ -15,8 +15,7 @@ module OctridevClerk
           notify_primary_email_address_changed: 'notify_primary_email_address_changed'
         }.freeze
         REQUIRED_FIELDS = %i[user_id email_address].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[verified primary notify_primary_email_address_changed].freeze
 
         # @return [String] The ID representing the user
@@ -61,8 +60,7 @@ module OctridevClerk
           notify_primary_email_address_changed: 'notify_primary_email_address_changed'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[verified primary notify_primary_email_address_changed].freeze
 
         # @return [Boolean] The email address will be marked as verified.
@@ -100,8 +98,7 @@ module OctridevClerk
           code: 'code'
         }.freeze
         REQUIRED_FIELDS = %i[verification_id code].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The ID of the verification to check, such as one returned
@@ -182,7 +179,7 @@ module OctridevClerk
         VERIFIED = 'verified'
         RESERVED = 'reserved'
         UNVERIFIED = 'unverified'
-        VALUES = ['verified', 'reserved', 'unverified'].freeze
+        VALUES = %w[verified reserved unverified].freeze
         def self.from_value(value)
           value
         end

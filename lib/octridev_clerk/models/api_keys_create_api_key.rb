@@ -11,8 +11,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -74,8 +73,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -137,8 +135,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -200,8 +197,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -263,8 +259,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -326,8 +321,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -389,8 +383,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -452,8 +445,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -515,8 +507,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -574,7 +565,7 @@ module OctridevClerk
   module ListApiKeysIncludeInvalid
     TRUE = 'true'
     FALSE = 'false'
-    VALUES = ['true', 'false'].freeze
+    VALUES = %w[true false].freeze
     def self.from_value(value)
       value
     end
@@ -587,8 +578,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code
@@ -650,8 +640,7 @@ module OctridevClerk
       code: 'code'
     }.freeze
     REQUIRED_FIELDS = %i[message long_message code].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :message, :long_message, :code

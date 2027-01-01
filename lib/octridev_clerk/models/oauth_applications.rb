@@ -44,10 +44,24 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[client_uri client_image_url audience_uri].freeze
 
-    attr_reader :object, :id, :instance_id, :name, :client_id, :client_uri, :client_image_url,
-                :dynamically_registered, :consent_screen_enabled, :pkce_required,
-                :device_authorization_grant_enabled, :public, :redirect_uris, :authorize_url,
-                :token_fetch_url, :user_info_url, :discovery_url, :token_introspection_url
+    attr_reader :object,
+                :id,
+                :instance_id,
+                :name,
+                :client_id,
+                :client_uri,
+                :client_image_url,
+                :dynamically_registered,
+                :consent_screen_enabled,
+                :pkce_required,
+                :device_authorization_grant_enabled,
+                :public,
+                :redirect_uris,
+                :authorize_url,
+                :token_fetch_url,
+                :user_info_url,
+                :discovery_url,
+                :token_introspection_url
     # @return [String] The active application audience URI, whose registry
     #   identity is permanently reserved to this application.
     attr_reader :audience_uri
@@ -92,6 +106,7 @@ module OctridevClerk
 
   class OAuthApplications
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -172,10 +187,24 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[client_uri client_image_url audience_uri].freeze
 
-    attr_reader :object, :id, :instance_id, :name, :client_id, :client_uri, :client_image_url,
-                :dynamically_registered, :consent_screen_enabled, :pkce_required,
-                :device_authorization_grant_enabled, :public, :redirect_uris, :authorize_url,
-                :token_fetch_url, :user_info_url, :discovery_url, :token_introspection_url
+    attr_reader :object,
+                :id,
+                :instance_id,
+                :name,
+                :client_id,
+                :client_uri,
+                :client_image_url,
+                :dynamically_registered,
+                :consent_screen_enabled,
+                :pkce_required,
+                :device_authorization_grant_enabled,
+                :public,
+                :redirect_uris,
+                :authorize_url,
+                :token_fetch_url,
+                :user_info_url,
+                :discovery_url,
+                :token_introspection_url
     # @return [String] The active application audience URI, whose registry
     #   identity is permanently reserved to this application.
     attr_reader :audience_uri

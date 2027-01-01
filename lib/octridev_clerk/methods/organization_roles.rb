@@ -15,8 +15,7 @@ module OctridevClerk
           include_in_initial_role_set: 'include_in_initial_role_set'
         }.freeze
         REQUIRED_FIELDS = %i[name key].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[description permissions include_in_initial_role_set].freeze
 
         # @return [String] The name of the new organization role
@@ -59,8 +58,7 @@ module OctridevClerk
           permissions: 'permissions'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[name key description permissions].freeze
 
         # @return [String] The new name for the organization role

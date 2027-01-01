@@ -11,8 +11,7 @@ module OctridevClerk
           user_id: 'user_id'
         }.freeze
         REQUIRED_FIELDS = %i[user_id].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The ID of the user to allowlist.

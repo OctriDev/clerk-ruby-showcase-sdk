@@ -6,6 +6,7 @@
 module OctridevClerk
   class JWKS
     include ::Enumerable
+
     FIELDS = {
       keys: 'keys'
     }.freeze
@@ -44,6 +45,7 @@ module OctridevClerk
 
   class JWKSEcdsaPrivateKey
     include JWKSKeysItem
+
     FIELDS = {
       kid: 'kid',
       alg: 'alg',
@@ -96,6 +98,7 @@ module OctridevClerk
 
   class JWKSEcdsaPublicKey
     include JWKSKeysItem
+
     FIELDS = {
       kid: 'kid',
       alg: 'alg',
@@ -147,6 +150,7 @@ module OctridevClerk
 
   class JWKSEd25519PrivateKey
     include JWKSKeysItem
+
     FIELDS = {
       kid: 'kid',
       alg: 'alg',
@@ -209,6 +213,7 @@ module OctridevClerk
 
   class JWKSEd25519PublicKey
     include JWKSKeysItem
+
     FIELDS = {
       kid: 'kid',
       alg: 'alg',
@@ -287,6 +292,7 @@ module OctridevClerk
 
   class JWKSRsaPrivateKey
     include JWKSKeysItem
+
     FIELDS = {
       kid: 'kid',
       alg: 'alg',
@@ -313,8 +319,22 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = [].freeze
 
-    attr_reader :kid, :alg, :use, :kty, :n, :e_value, :d_value, :p_value, :q_value, :dp, :dq, :qi,
-                :x5c, :x5t, :x5t_s256, :x5u
+    attr_reader :kid,
+                :alg,
+                :use,
+                :kty,
+                :n,
+                :e_value,
+                :d_value,
+                :p_value,
+                :q_value,
+                :dp,
+                :dq,
+                :qi,
+                :x5c,
+                :x5t,
+                :x5t_s256,
+                :x5u
 
     def initialize(**attributes)
       SdkModel.assign(self, attributes)
@@ -344,6 +364,7 @@ module OctridevClerk
 
   class JWKSRsaPublicKey
     include JWKSKeysItem
+
     FIELDS = {
       kid: 'kid',
       alg: 'alg',
@@ -394,6 +415,7 @@ module OctridevClerk
 
   class JWKSSymmetricKey
     include JWKSKeysItem
+
     FIELDS = {
       kid: 'kid',
       alg: 'alg',

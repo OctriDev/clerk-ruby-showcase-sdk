@@ -367,8 +367,7 @@ module OctridevClerk
           user_ids: 'user_ids'
         }.freeze
         REQUIRED_FIELDS = %i[user_ids].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [Array_of_String] Array of user IDs to ban
@@ -397,8 +396,7 @@ module OctridevClerk
           user_ids: 'user_ids'
         }.freeze
         REQUIRED_FIELDS = %i[user_ids].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [Array_of_String] Array of user IDs to unban
@@ -427,8 +425,7 @@ module OctridevClerk
           file: 'file'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         attr_reader :file
@@ -458,8 +455,7 @@ module OctridevClerk
           unsafe_metadata: 'unsafe_metadata'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [Hash] Metadata saved on the user, that is visible to both your
@@ -499,8 +495,7 @@ module OctridevClerk
           unsafe_metadata: 'unsafe_metadata'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [Hash] Metadata saved on the user, that is visible to both your
@@ -539,8 +534,7 @@ module OctridevClerk
           sign_out_of_other_sessions: 'sign_out_of_other_sessions'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [Boolean] Set to `true` to revoke all of the user's active sessions

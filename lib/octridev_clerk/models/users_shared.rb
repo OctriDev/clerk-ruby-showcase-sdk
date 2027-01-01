@@ -86,7 +86,7 @@ module OctridevClerk
   module BiometricCredentialPlatform
     IOS = 'ios'
     ANDROID = 'android'
-    VALUES = ['ios', 'android'].freeze
+    VALUES = %w[ios android].freeze
     def self.from_value(value)
       value
     end
@@ -95,7 +95,7 @@ module OctridevClerk
   module BiometricCredentialStatus
     ACTIVE = 'active'
     REVOKED = 'revoked'
-    VALUES = ['active', 'revoked'].freeze
+    VALUES = %w[active revoked].freeze
     def self.from_value(value)
       value
     end
@@ -103,6 +103,7 @@ module OctridevClerk
 
   class BiometricCredentialList
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -179,8 +180,16 @@ module OctridevClerk
       enterprise_connection last_authenticated_at
     ].freeze
 
-    attr_reader :id, :provider, :active, :email_address, :first_name, :last_name,
-                :enterprise_connection_id, :public_metadata, :verification, :enterprise_connection
+    attr_reader :id,
+                :provider,
+                :active,
+                :email_address,
+                :first_name,
+                :last_name,
+                :enterprise_connection_id,
+                :public_metadata,
+                :verification,
+                :enterprise_connection
     # @return [EnterpriseAccountObject] String representing the object's type.
     #   Objects of the same type share the same value.
     attr_reader :object
@@ -221,7 +230,7 @@ module OctridevClerk
   module EnterpriseAccountProtocol
     OAUTH = 'oauth'
     SAML = 'saml'
-    VALUES = ['oauth', 'saml'].freeze
+    VALUES = %w[oauth saml].freeze
     def self.from_value(value)
       value
     end
@@ -248,12 +257,20 @@ module OctridevClerk
       id protocol provider name logo_public_url active sync_user_attributes allow_subdomains
       allow_idp_initiated disable_additional_identifications created_at updated_at
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[logo_public_url].freeze
 
-    attr_reader :id, :protocol, :provider, :name, :logo_public_url, :domain, :domains, :active,
-                :sync_user_attributes, :allow_subdomains, :allow_idp_initiated,
+    attr_reader :id,
+                :protocol,
+                :provider,
+                :name,
+                :logo_public_url,
+                :domain,
+                :domains,
+                :active,
+                :sync_user_attributes,
+                :allow_subdomains,
+                :allow_idp_initiated,
                 :disable_additional_identifications
     # @return [Integer] Unix timestamp of creation.
     attr_reader :created_at
@@ -287,6 +304,7 @@ module OctridevClerk
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['object']]&.call
       return type.from_hash(hash) if type
 
@@ -338,8 +356,18 @@ module OctridevClerk
       email_address_verified image_url username phone_number label verification
     ].freeze
 
-    attr_reader :id, :provider, :identification_id, :approved_scopes, :email_address, :first_name,
-                :last_name, :image_url, :username, :phone_number, :public_metadata, :label,
+    attr_reader :id,
+                :provider,
+                :identification_id,
+                :approved_scopes,
+                :email_address,
+                :first_name,
+                :last_name,
+                :image_url,
+                :username,
+                :phone_number,
+                :public_metadata,
+                :label,
                 :verification
     # @return [ExternalAccountWithVerificationObject] String representing the
     #   object's type. Objects of the same type share the same value.
@@ -382,7 +410,7 @@ module OctridevClerk
     EXTERNAL_ACCOUNT = 'external_account'
     FACEBOOK_ACCOUNT = 'facebook_account'
     GOOGLE_ACCOUNT = 'google_account'
-    VALUES = ['external_account', 'facebook_account', 'google_account'].freeze
+    VALUES = %w[external_account facebook_account google_account].freeze
     def self.from_value(value)
       value
     end
@@ -396,6 +424,7 @@ module OctridevClerk
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['object']]&.call
       return type.from_hash(hash) if type
 
@@ -474,6 +503,7 @@ module OctridevClerk
   module OAuthAccessToken
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevClerk::OAuthAccessTokenItem.from_hash(item) }
     end
   end
@@ -575,8 +605,16 @@ module OctridevClerk
       first_name last_name provider_user_id last_authenticated_at verification saml_connection
     ].freeze
 
-    attr_reader :id, :provider, :active, :email_address, :first_name, :last_name, :provider_user_id,
-                :public_metadata, :verification, :saml_connection
+    attr_reader :id,
+                :provider,
+                :active,
+                :email_address,
+                :first_name,
+                :last_name,
+                :provider_user_id,
+                :public_metadata,
+                :verification,
+                :saml_connection
     # @return [SAMLAccountObject] String representing the object's type. Objects
     #   of the same type share the same value.
     attr_reader :object
@@ -625,12 +663,19 @@ module OctridevClerk
       updated_at: 'updated_at'
     }.freeze
     REQUIRED_FIELDS = %i[id name active provider sync_user_attributes created_at updated_at].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
-    attr_reader :id, :name, :domain, :domains, :active, :provider, :sync_user_attributes,
-                :allow_subdomains, :allow_idp_initiated, :disable_additional_identifications
+    attr_reader :id,
+                :name,
+                :domain,
+                :domains,
+                :active,
+                :provider,
+                :sync_user_attributes,
+                :allow_subdomains,
+                :allow_idp_initiated,
+                :disable_additional_identifications
     # @return [Integer] Unix timestamp of creation.
     attr_reader :created_at
     # @return [Integer] Unix timestamp of last update.
@@ -662,6 +707,7 @@ module OctridevClerk
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['object']]&.call
       return type.from_hash(hash) if type
 

@@ -16,8 +16,7 @@ module OctridevClerk
           multi_valued: 'multi_valued'
         }.freeze
         REQUIRED_FIELDS = %i[name key].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] Display name for the custom attribute
@@ -145,7 +144,7 @@ module OctridevClerk
         EMAIL_ADDRESS = 'email_address'
         CUSTOM_ATTRIBUTE = 'custom_attribute'
         OFF = 'off'
-        VALUES = ['email_address', 'custom_attribute', 'off'].freeze
+        VALUES = %w[email_address custom_attribute off].freeze
         def self.from_value(value)
           value
         end
@@ -155,7 +154,7 @@ module OctridevClerk
         EMAIL_ADDRESS = 'email_address'
         CUSTOM_ATTRIBUTE = 'custom_attribute'
         OFF = 'off'
-        VALUES = ['email_address', 'custom_attribute', 'off'].freeze
+        VALUES = %w[email_address custom_attribute off].freeze
         def self.from_value(value)
           value
         end
@@ -169,9 +168,9 @@ module OctridevClerk
         OIDC_CUSTOM = 'oidc_custom'
         OIDC_GITHUB_ENTERPRISE = 'oidc_github_enterprise'
         OIDC_GITLAB = 'oidc_gitlab'
-        VALUES = [
-          'saml_custom', 'saml_okta', 'saml_google', 'saml_microsoft', 'oidc_custom',
-          'oidc_github_enterprise', 'oidc_gitlab'
+        VALUES = %w[
+          saml_custom saml_okta saml_google saml_microsoft oidc_custom
+          oidc_github_enterprise oidc_gitlab
         ].freeze
         def self.from_value(value)
           value

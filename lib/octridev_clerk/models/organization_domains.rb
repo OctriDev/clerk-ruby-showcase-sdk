@@ -25,7 +25,7 @@ module OctridevClerk
   module ListAllOrganizationDomainsVerified
     TRUE = 'true'
     FALSE = 'false'
-    VALUES = ['true', 'false'].freeze
+    VALUES = %w[true false].freeze
     def self.from_value(value)
       value
     end
@@ -142,8 +142,8 @@ module OctridevClerk
     AUTOMATIC_INVITATION = 'automatic_invitation'
     AUTOMATIC_SUGGESTION = 'automatic_suggestion'
     ENTERPRISE_SSO = 'enterprise_sso'
-    VALUES = [
-      'manual_invitation', 'automatic_invitation', 'automatic_suggestion', 'enterprise_sso'
+    VALUES = %w[
+      manual_invitation automatic_invitation automatic_suggestion enterprise_sso
     ].freeze
     def self.from_value(value)
       value
@@ -160,6 +160,7 @@ module OctridevClerk
 
   class OrganizationDomains
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       total_count: 'total_count'
@@ -209,8 +210,7 @@ module OctridevClerk
       verified_at: 'verified_at'
     }.freeze
     REQUIRED_FIELDS = %i[status strategy attempts expire_at verified_at].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[attempts expire_at verified_at].freeze
 
     # @return [String] Status of the verification. It can be `unverified`,

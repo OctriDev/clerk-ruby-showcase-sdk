@@ -34,8 +34,14 @@ module OctridevClerk
     }.freeze
     NULLABLE_FIELDS = %i[verification backup_codes].freeze
 
-    attr_reader :id, :phone_number, :reserved_for_second_factor, :default_second_factor, :reserved,
-                :verification, :linked_to, :backup_codes
+    attr_reader :id,
+                :phone_number,
+                :reserved_for_second_factor,
+                :default_second_factor,
+                :reserved,
+                :verification,
+                :linked_to,
+                :backup_codes
     # @return [PhoneNumberObject] String representing the object's type. Objects
     #   of the same type share the same value.
     attr_reader :object
@@ -73,6 +79,7 @@ module OctridevClerk
   module PhoneNumberVerification
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'verification_otp' => VerificationOtp, 'verification_admin' => VerificationAdmin }
       type = mapping[hash['object']]
       return type.from_hash(hash) if type

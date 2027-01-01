@@ -12,8 +12,7 @@ module OctridevClerk
           custom_action: 'custom_action'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = %i[external_id custom_action].freeze
 
         # @return [String] The ID of the guest attempting to sign up as used in your
